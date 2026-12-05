@@ -8,7 +8,7 @@
       <h2 class="h5 mb-4">My Basic Info</h2>
       <dl class="row mb-0">
         <dt class="col-sm-4">First name</dt>
-        <dd class="col-sm-8">{{ user.firstname || '—' }}</dd>
+        <dd class="col-sm-8">{{ user.firstname }}</dd>
         <dt class="col-sm-4">Last name</dt>
         <dd class="col-sm-8">{{ user.lastname || '—' }}</dd>
         <dt class="col-sm-4">Username</dt>

@@ -1,4 +1,4 @@
-<template>
+  <template>
   <div class="container-md my-5 py-5">
     <div class="row">
       <UserMenu :active-section="route.params.component" @changeComponent="changeSection" />

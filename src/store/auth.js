@@ -49,6 +49,12 @@ function authError(error) {
 export default {
   namespaced: true,
   state: () => ({ ...initialSession(), userLogin: {} }),
+  // NEW: Getter flag derived from active token and expiration timestamp
+  getters: {
+    isAuthenticated(state) {
+      return Boolean(state.token && state.tokenExpirationDate && state.tokenExpirationDate > Date.now());
+    },
+  },
   mutations: {
     setUserLogin(state, userData) {
       state.userLogin = userData;
@@ -123,6 +129,7 @@ export default {
       commit('setSession', { ...data, userId: data.localId, userData });
       scheduleLogout(commit, Date.now() + Number(data.expiresIn) * 1000);
     },
+
     async login({ commit }, { email, password }) {
       requireFirebaseConfig();
 
