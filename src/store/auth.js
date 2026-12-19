@@ -154,5 +154,32 @@ export default {
       commit('setSession', { ...data, userId: data.localId, userData });
       scheduleLogout(commit, Date.now() + Number(data.expiresIn) * 1000);
     },
+    async toggleFavorite({ commit, state }, recipeId) {
+      if (!state.token || !state.userId) {
+        throw new Error('Please log in to save favorite recipes.');
+      }
+
+      const favorites = { ...(state.userLogin.favorites || {}) };
+      const isFavorite = Boolean(favorites[recipeId]);
+      const url = `${databaseUrl}/user/${state.userId}/favorites/${recipeId}.json`;
+
+      try {
+        if (isFavorite) {
+          await axios.delete(url, { params: { auth: state.token } });
+        } else {
+          await axios.put(url, true, { params: { auth: state.token } });
+        }
+      } catch {
+        throw new Error('Unable to update favorite recipes. Please try again.');
+      }
+
+      if (isFavorite) {
+        delete favorites[recipeId];
+      } else {
+        favorites[recipeId] = true;
+      }
+
+      commit('setUserLogin', { ...state.userLogin, favorites });
+    },
   },
 };
