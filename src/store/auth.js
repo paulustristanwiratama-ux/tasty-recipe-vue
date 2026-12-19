@@ -34,8 +34,13 @@ function requireFirebaseConfig() {
 }
 
 function authError(error) {
-  const code = error.response?.data?.error?.message;
+  const code = (error.response?.data?.error?.message || '').split(' : ')[0];
   const messages = {
+    API_KEY_INVALID: 'Firebase API key is invalid. Check VITE_FIREBASE_API_KEY in .env.',
+    CONFIGURATION_NOT_FOUND:
+      'Firebase Authentication is not set up yet. In Firebase Console, open Authentication, click Get started, then enable Email/Password.',
+    OPERATION_NOT_ALLOWED:
+      'Email/Password sign-in is disabled. Enable it in Firebase Console → Authentication → Sign-in method.',
     EMAIL_EXISTS: 'This email is already registered.',
     INVALID_EMAIL: 'Enter a valid email address.',
     WEAK_PASSWORD: 'Use a password with at least 8 characters.',
